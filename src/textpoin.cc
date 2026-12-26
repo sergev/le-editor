@@ -113,7 +113,7 @@ TextPoint::TextPoint(num l,num c)
 }
 TextPoint::TextPoint(const TextPoint& tp)
 {
-   memcpy(this,&tp,sizeof(tp));
+   *this=tp;
    AddTextPoint();
 }
 

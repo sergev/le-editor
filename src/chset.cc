@@ -17,6 +17,7 @@
  */
 
 #include <config.h>
+#include <limits.h>
 #include <ctype.h>
 #include <string.h>
 #include <stdlib.h>
@@ -183,7 +184,7 @@ int  choose_ch()
    static int curr=0;
    int   res=-1;
    char  s[256];
-   char  chstr[MB_CUR_MAX+2];
+   char  chstr[MB_LEN_MAX+2];
    int   action;
 
    w=CreateWin(MIDDLE,MIDDLE,3*16+4,16+6,DIALOGUE_WIN_ATTR," Character Set ",0);
@@ -277,7 +278,7 @@ wchar_t choose_wch()
    static wchar_t curr=0;
    wchar_t res=-1;
    char  s[256];
-   char  chstr[MB_CUR_MAX+2];
+   char  chstr[MB_LEN_MAX+2];
    int   action;
 
    w=CreateWin(MIDDLE,MIDDLE,3*16+4,16+6,DIALOGUE_WIN_ATTR," Character Set ",0);
@@ -418,7 +419,7 @@ chtype visualize(const attr *a,chtype ch)
 #if USE_MULTIBYTE_CHARS
 static wchar_t visualize_wchar_nocache(wchar_t wc)
 {
-   unsigned char mbch[MB_CUR_MAX];
+   unsigned char mbch[MB_LEN_MAX];
    if (wctomb(0, 0) < 0)
       /*ignore*/;
    int mbch_len=wctomb((char*)mbch,wc);

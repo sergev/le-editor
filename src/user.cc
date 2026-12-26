@@ -17,6 +17,7 @@
  */
 
 #include <config.h>
+#include <limits.h>
 #include <ctype.h>
 #ifdef HAVE_UNISTD_H
 #include <unistd.h>
@@ -1409,7 +1410,7 @@ void  UserInsertString(const char *s,int len)
 }
 void UserInsertWChar(wchar_t ch)
 {
-   char buf[MB_CUR_MAX+1];
+   char buf[MB_LEN_MAX+1];
    int len=wctomb(buf,ch);
    if(len<=0)
       return;

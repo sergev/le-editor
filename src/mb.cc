@@ -268,7 +268,7 @@ wchar_t mb_to_wc(const char *buf,int len,int *ch_len_out,int *ch_width)
 }
 void InsertWChar(wchar_t ch)
 {
-   char buf[MB_CUR_MAX+1];
+   char buf[MB_LEN_MAX+1];
    int len=wctomb(buf,ch);
    if(len<=0)
       return;
@@ -276,7 +276,7 @@ void InsertWChar(wchar_t ch)
 }
 void ReplaceWCharMove(wchar_t ch)
 {
-   char buf[MB_CUR_MAX+1];
+   char buf[MB_LEN_MAX+1];
    int len=wctomb(buf,ch);
    if(len<=0)
       return;
