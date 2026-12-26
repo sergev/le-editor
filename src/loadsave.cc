@@ -38,6 +38,7 @@
 #endif
 #include <utime.h>
 #include <errno.h>
+#include <signal.h>
 #include <string.h>
 #include <stdlib.h>
 
